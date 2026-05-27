@@ -1,0 +1,123 @@
+{
+  "Arts & Design": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 16.0
+  },
+  "Business & Finance": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 2.0
+  },
+  "Children & Young Adult": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 9.0
+  },
+  "Countries & Geography": {
+    "precision": 0.3698630136986301,
+    "recall": 0.675,
+    "f1-score": 0.4778761061946903,
+    "support": 40.0
+  },
+  "Food & Cooking": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 1.0
+  },
+  "Health & Medicine": {
+    "precision": 0.45714285714285713,
+    "recall": 0.45714285714285713,
+    "f1-score": 0.45714285714285713,
+    "support": 35.0
+  },
+  "History & Politics": {
+    "precision": 0.40540540540540543,
+    "recall": 0.375,
+    "f1-score": 0.38961038961038963,
+    "support": 40.0
+  },
+  "Literature & Fiction": {
+    "precision": 0.2413793103448276,
+    "recall": 0.175,
+    "f1-score": 0.2028985507246377,
+    "support": 40.0
+  },
+  "Mystery & Thriller": {
+    "precision": 0.5111111111111111,
+    "recall": 0.575,
+    "f1-score": 0.5411764705882353,
+    "support": 40.0
+  },
+  "Nature & Environment": {
+    "precision": 0.45454545454545453,
+    "recall": 0.45454545454545453,
+    "f1-score": 0.45454545454545453,
+    "support": 11.0
+  },
+  "Non-Fiction": {
+    "precision": 0.29411764705882354,
+    "recall": 0.375,
+    "f1-score": 0.32967032967032966,
+    "support": 40.0
+  },
+  "Other": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 40.0
+  },
+  "Philosophy & Religion": {
+    "precision": 0.3333333333333333,
+    "recall": 0.15384615384615385,
+    "f1-score": 0.21052631578947367,
+    "support": 26.0
+  },
+  "Romance": {
+    "precision": 0.47058823529411764,
+    "recall": 0.6,
+    "f1-score": 0.5274725274725275,
+    "support": 40.0
+  },
+  "Science & Technology": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 2.0
+  },
+  "Science Fiction & Fantasy": {
+    "precision": 0.42857142857142855,
+    "recall": 0.675,
+    "f1-score": 0.5242718446601942,
+    "support": 40.0
+  },
+  "Self-Help & Wellness": {
+    "precision": 0.5370370370370371,
+    "recall": 0.725,
+    "f1-score": 0.6170212765957447,
+    "support": 40.0
+  },
+  "Sports & Recreation": {
+    "precision": 0.8,
+    "recall": 0.4,
+    "f1-score": 0.5333333333333333,
+    "support": 10.0
+  },
+  "accuracy": 0.4152542372881356,
+  "macro avg": {
+    "precision": 0.2946163796412792,
+    "recall": 0.3133630258630259,
+    "f1-score": 0.292530303129326,
+    "support": 472.0
+  },
+  "weighted avg": {
+    "precision": 0.3559101572193261,
+    "recall": 0.4152542372881356,
+    "f1-score": 0.37331974017908814,
+    "support": 472.0
+  }
+}

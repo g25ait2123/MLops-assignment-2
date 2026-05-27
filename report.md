@@ -1,9 +1,7 @@
 # Assignment 2: MLOps — Hugging Face Fine-Tuning, Experiment Tracking & Model Deployment
 
-**Course:** MLOps | PGD AI Programme | IIT Jodhpur  
 **Student:** Vikas Vishwakarma  
-**Roll No:** G25AIT2123  
-**Date:** May 2026
+**Roll No:** G25AIT2123
 
 ---
 
@@ -78,11 +76,9 @@ The W&B dashboard showed:
 
 | Metric | Score |
 |--------|-------|
-| Accuracy | 0.XX |
-| F1 Score (weighted) | 0.XX |
-| Eval Loss | 0.XX |
-
-*(To be updated with actual results after training run)*
+| Accuracy | 0.4153 |
+| F1 Score (weighted) | 0.3733 |
+| Eval Loss | 1.9801 |
 
 ### Interpretation
 
@@ -145,9 +141,7 @@ With 18 genres, random baseline accuracy would be ~5.6% (1/18). Any accuracy sig
 |----------|------|
 | GitHub Repository | https://github.com/g25ait2123/MLops-assignment-2 |
 | Hugging Face Model | https://huggingface.co/VikasVishwakarma22/distilbert-goodreads-genres |
-| W&B Dashboard | https://wandb.ai/your-username/mlops-assignment2 |
-
-*(Update W&B link after training run)*
+| W&B Dashboard | https://wandb.ai/g25ait2123-indian-institute-of-technology-jodhpur/mlops-assignment2 |
 
 ---
 

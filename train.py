@@ -41,7 +41,7 @@ def load_metadata():
     return label2id, id2label, num_labels
 
 
-def setup_wandb():
+def setup_wandb(num_labels=None):
     """
     Initialize Weights & Biases for experiment tracking.
 
@@ -59,7 +59,7 @@ def setup_wandb():
                 "learning_rate": 3e-5,
                 "max_length": MAX_LENGTH,
                 "dataset": "UCSD Goodreads",
-                "num_labels": NUM_LABELS,
+                "num_labels": num_labels or 18,
             },
         )
         print("W&B initialized successfully.")
@@ -192,7 +192,7 @@ def main():
     label2id, id2label, num_labels = load_metadata()
 
     # Setup W&B
-    wandb_available = setup_wandb()
+    wandb_available = setup_wandb(num_labels=num_labels)
 
     # Load model
     model, tokenizer, device = load_model(num_labels, label2id, id2label)

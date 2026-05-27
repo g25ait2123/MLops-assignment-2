@@ -55,18 +55,18 @@ python eval.py
 
 ## Results
 
-| Metric    | Score |
-|-----------|-------|
-| Accuracy  | 0.XX  |
-| F1 Score  | 0.XX  |
-| Eval Loss | 0.XX  |
+| Metric    | Score  |
+|-----------|--------|
+| Accuracy  | 0.4153 |
+| F1 Score  | 0.3733 |
+| Eval Loss | 1.9801 |
 
-*(Update with actual results after training)*
+*Note: These results are from training on CPU with 200 samples per genre (18 genres). Better results can be achieved with GPU training and larger dataset.*
 
 ## Links
 
-- **Hugging Face Model:** [https://huggingface.co/your-username/distilbert-goodreads-genres](https://huggingface.co/your-username/distilbert-goodreads-genres)
-- **W&B Dashboard:** [https://wandb.ai/your-username/mlops-assignment2](https://wandb.ai/your-username/mlops-assignment2)
+- **Hugging Face Model:** [https://huggingface.co/VikasVishwakarma22/distilbert-goodreads-genres](https://huggingface.co/VikasVishwakarma22/distilbert-goodreads-genres)
+- **W&B Dashboard:** [https://wandb.ai/g25ait2123-indian-institute-of-technology-jodhpur/mlops-assignment2](https://wandb.ai/g25ait2123-indian-institute-of-technology-jodhpur/mlops-assignment2)
 
 ## Model Selection Rationale
 
