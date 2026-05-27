@@ -9,16 +9,26 @@ import torch
 from sklearn.metrics import accuracy_score, f1_score
 
 
-# Genre label mappings (UCSD Goodreads book genres)
+# Genre label mappings (UCSD Goodreads book genres — 18 classes)
 LABEL2ID = {
-    "children": 0,
-    "comics_graphic": 1,
-    "fantasy_paranormal": 2,
-    "history_biography": 3,
-    "mystery_thriller_crime": 4,
-    "poetry": 5,
-    "romance": 6,
-    "young_adult": 7,
+    "Arts & Design": 0,
+    "Business & Finance": 1,
+    "Children & Young Adult": 2,
+    "Countries & Geography": 3,
+    "Food & Cooking": 4,
+    "Health & Medicine": 5,
+    "History & Politics": 6,
+    "Literature & Fiction": 7,
+    "Mystery & Thriller": 8,
+    "Nature & Environment": 9,
+    "Non-Fiction": 10,
+    "Other": 11,
+    "Philosophy & Religion": 12,
+    "Romance": 13,
+    "Science & Technology": 14,
+    "Science Fiction & Fantasy": 15,
+    "Self-Help & Wellness": 16,
+    "Sports & Recreation": 17,
 }
 
 ID2LABEL = {v: k for k, v in LABEL2ID.items()}

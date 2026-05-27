@@ -17,7 +17,7 @@ from transformers import (
     Trainer,
 )
 
-from utils import LABEL2ID, ID2LABEL, NUM_LABELS, compute_metrics
+from utils import compute_metrics
 
 
 # Configuration
@@ -27,6 +27,18 @@ DATA_DIR = "./data"
 OUTPUT_DIR = "./results"
 WANDB_PROJECT = "mlops-assignment2"
 RUN_NAME = "distilbert-run-1"
+
+
+def load_metadata():
+    """Load label mappings from metadata.json created by data.py."""
+    import json
+    metadata_path = os.path.join(DATA_DIR, "metadata.json")
+    with open(metadata_path, "r") as f:
+        metadata = json.load(f)
+    label2id = metadata["label2id"]
+    id2label = {int(k): v for k, v in metadata["id2label"].items()}
+    num_labels = metadata["num_labels"]
+    return label2id, id2label, num_labels
 
 
 def setup_wandb():
@@ -57,12 +69,14 @@ def setup_wandb():
         return False
 
 
-def load_model(num_labels):
+def load_model(num_labels, label2id, id2label):
     """
     Load DistilBERT model and tokenizer.
 
     Args:
         num_labels: Number of classification labels
+        label2id: Label to ID mapping
+        id2label: ID to label mapping
 
     Returns:
         Tuple of (model, tokenizer, device)
@@ -76,8 +90,8 @@ def load_model(num_labels):
         model = AutoModelForSequenceClassification.from_pretrained(
             MODEL_NAME,
             num_labels=num_labels,
-            id2label=ID2LABEL,
-            label2id=LABEL2ID,
+            id2label=id2label,
+            label2id=label2id,
         )
 
         # Move to appropriate device
@@ -104,8 +118,8 @@ def get_training_args(output_dir=OUTPUT_DIR, wandb_available=True):
     return TrainingArguments(
         output_dir=output_dir,
         num_train_epochs=3,
-        per_device_train_batch_size=16,
-        per_device_eval_batch_size=32,
+        per_device_train_batch_size=8,
+        per_device_eval_batch_size=16,
         learning_rate=3e-5,
         warmup_steps=100,
         weight_decay=0.01,
@@ -174,11 +188,14 @@ def main():
     print(f"  Train: {len(train_dataset)} samples")
     print(f"  Test: {len(test_dataset)} samples")
 
+    # Load label mappings
+    label2id, id2label, num_labels = load_metadata()
+
     # Setup W&B
     wandb_available = setup_wandb()
 
     # Load model
-    model, tokenizer, device = load_model(NUM_LABELS)
+    model, tokenizer, device = load_model(num_labels, label2id, id2label)
 
     # Configure training
     training_args = get_training_args(wandb_available=wandb_available)

@@ -19,7 +19,7 @@ from transformers import (
     TrainingArguments,
 )
 
-from utils import LABEL2ID, ID2LABEL, NUM_LABELS, compute_metrics
+from utils import compute_metrics
 
 
 # Configuration
@@ -27,6 +27,18 @@ MODEL_DIR = "./results/final_model"
 DATA_DIR = "./data"
 WANDB_PROJECT = "mlops-assignment2"
 RUN_NAME = "distilbert-eval"
+
+
+def load_metadata():
+    """Load label mappings from metadata.json created by data.py."""
+    import json
+    metadata_path = os.path.join(DATA_DIR, "metadata.json")
+    with open(metadata_path, "r") as f:
+        metadata = json.load(f)
+    label2id = metadata["label2id"]
+    id2label = {int(k): v for k, v in metadata["id2label"].items()}
+    num_labels = metadata["num_labels"]
+    return label2id, id2label, num_labels
 
 
 def evaluate_model(trainer, test_dataset):
@@ -123,6 +135,9 @@ def main():
         print(f"Warning: W&B unavailable: {e}")
         wandb_available = False
 
+    # Load label mappings
+    label2id, id2label, num_labels = load_metadata()
+
     # Load model and tokenizer
     print(f"Loading trained model from: {MODEL_DIR}")
     tokenizer = DistilBertTokenizerFast.from_pretrained(MODEL_DIR)
@@ -168,7 +183,7 @@ def main():
     labels = [test_dataset[i]["labels"].item() for i in range(len(test_dataset))]
 
     # Generate and save report
-    report = generate_report(preds, labels, ID2LABEL)
+    report = generate_report(preds, labels, id2label)
     save_report(report)
 
     # Upload artifact to W&B
